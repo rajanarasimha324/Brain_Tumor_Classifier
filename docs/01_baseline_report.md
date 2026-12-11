@@ -113,5 +113,6 @@ Training time on Kaggle (2 × T4, both runs in parallel): 16 min.
 
 Baseline done. InceptionV3 with the base paper's pipeline (morphological skull removal + CLAHE + augmentation) gives
 **99.49 % accuracy** (macro-F1 0.992, AUC 0.999) on the 4-class test set of 1,174 images when trained on the imbalanced
-training set, and 96.76 % (macro-F1 0.964) when trained on the balanced, undersampled set. Next: our new morphology and
-enhancement methods.
+training set, and 96.76 % (macro-F1 0.964) when trained on the balanced, undersampled set. This is the reference for every
+later comparison: preprocessing (notebooks 02 and 06), class balancing (03), augmentation (04), final method (05) and the
+ablation study (06). Final result: 99.57 % and 97.61 % (`docs/base_vs_ours.md`).

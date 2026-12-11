@@ -71,11 +71,8 @@ Balanced training set:
 
 > Model scope: 2 new models (ConvNeXt V2 + DINOv3), compared with the base paper's InceptionV3.
 
-> Run-to-run noise: the identical baseline scored 99.49 % and 99.15 % in two runs, so differences below ~0.5 points
-> are not claimed as improvements.
->
-> An earlier baseline (97.39 % accuracy) was run on the old split (official test folder, 499 images). It is superseded by
-> the fixed 70/15/15 split and is not reported.
+> Run-to-run noise: the identical baseline scored 99.49 % and 99.15 % in two runs, so differences of about 0.3 points
+> or less are not claimed as improvements.
 
 ## Final result (notebooks 05 and 06)
 Final model: ConvNeXt V2-Tiny 384 px, 3 seeds averaged, chosen on the validation set (notebook 06, Part C: weight of
