@@ -127,7 +127,7 @@ Check that the configuration cell prints `device=cuda`. Download `results/` from
 **Local:** `pip install -r requirements.txt`, then `jupyter lab notebooks/`. Set `SMOKE_TEST=1` for a quick CPU
 check that everything runs (writes to `results_smoke/`, never to `results/`).
 
-**Demo (any laptop, no GPU):** step-by-step guide in `docs/Laptop_Setup_Guide.pdf`.
+**Demo (any laptop, no GPU):**
 ```
 python scripts/download_models.py   # trained models from the GitHub Release -> results/checkpoints/
 python app.py                       # opens http://127.0.0.1:7860: upload an MRI -> class + confidence + Grad-CAM
