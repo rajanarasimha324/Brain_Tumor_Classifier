@@ -14,7 +14,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-REPO = "Teja-1910/-Brain_Tumor_Classifier"
+REPO = "rajanarasimha324/Brain_Tumor_Classifier"
 ROOT = Path(__file__).resolve().parent.parent
 
 
