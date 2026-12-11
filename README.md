@@ -48,8 +48,7 @@ The largest gain comes from the model and its training recipe; enhancement and r
 extra morphology is not needed. Details: `docs/base_vs_ours.md`, `docs/06_ablation_study_report.md`.
 
 Every experiment is run on the **imbalanced** and the **balanced** training set and evaluated on the same
-held-out test set: accuracy, precision, recall (sensitivity), specificity, macro-F1, AUC, confusion matrix, then charts +
-Grad-CAM, then predictions on unseen images (Gradio demo).
+held-out test set: accuracy, precision, recall (sensitivity), specificity, macro-F1, AUC, confusion matrix and ROC curves.
 
 ## Dataset
 [Brain Tumor MRI Dataset for Deep Learning](https://www.kaggle.com/datasets/alamshihab075/brain-tumor-mri-dataset-for-deep-learning)
@@ -109,10 +108,6 @@ src/
   train.py                    AdamW + warmup/cosine, AMP, early stopping on val macro-F1, class-weighted loss
   evaluate.py                 metrics incl. specificity & AUC, confusion matrix / ROC / curves, results log
   experiment.py               one training run; runs several in parallel on 2 GPUs
-  inference.py                load a trained checkpoint, predict a new MRI, Grad-CAM heatmap
-app.py                        live demo (Gradio): upload an MRI -> prediction + Grad-CAM
-examples/                     8 test MRIs (2 per class) for the demo
-scripts/download_models.py    fetches the trained models (*.pth) from the GitHub Release
 docs/                         base_vs_ours.md comparison table, reports
 ```
 
@@ -127,13 +122,6 @@ Check that the configuration cell prints `device=cuda`. Download `results/` from
 **Local:** `pip install -r requirements.txt`, then `jupyter lab notebooks/`. Set `SMOKE_TEST=1` for a quick CPU
 check that everything runs (writes to `results_smoke/`, never to `results/`).
 
-**Demo (any laptop, no GPU):**
-```
-python scripts/download_models.py   # trained models from the GitHub Release -> results/checkpoints/
-python app.py                       # opens http://127.0.0.1:7860: upload an MRI -> class + confidence + Grad-CAM
-```
-_Research demo for a student project, not a medical device._
-
 ## Status
 - [x] 01 Baseline reproduced (InceptionV3)
 - [x] 02 Morphology and enhancement methods
@@ -141,4 +129,3 @@ _Research demo for a student project, not a medical device._
 - [x] 04 Advanced augmentation study
 - [x] 05 Final method: beats the base paper on both training sets
 - [x] 06 Ablation study: accuracy of every preprocessing method, random erasing on/off, final model selection
-- [x] Grad-CAM + Gradio demo
