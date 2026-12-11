@@ -1,4 +1,4 @@
-"""Project-wide constants and path discovery (works locally, on Kaggle and on Colab)."""
+"""Project-wide constants and path discovery (works locally and on Kaggle)."""
 from __future__ import annotations
 
 import os
@@ -28,10 +28,6 @@ def normalize_class(name: str) -> str | None:
 
 def on_kaggle() -> bool:
     return Path("/kaggle/input").exists()
-
-
-def on_colab() -> bool:
-    return "COLAB_RELEASE_TAG" in os.environ or Path("/content").exists() and not on_kaggle()
 
 
 def project_root() -> Path:
