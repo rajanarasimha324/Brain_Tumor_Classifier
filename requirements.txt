@@ -11,7 +11,5 @@ matplotlib>=3.8
 seaborn>=0.13
 tqdm
 kagglehub
-grad-cam>=1.5
-gradio>=4.0
 nbformat
 jupyterlab
