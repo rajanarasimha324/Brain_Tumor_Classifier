@@ -100,7 +100,7 @@ notebooks/
   06_ablation_study.ipynb         accuracy of every preprocessing method; random erasing on/off; final model selection
 results/                      figures/, tables/, metrics/, splits/, results.csv; checkpoints/*.pth (git-ignored)
 src/
-  config.py                   classes, paths, dataset auto-location (local / Kaggle / Colab)
+  config.py                   classes, paths, dataset auto-location (local / Kaggle)
   data.py                     discovery, de-duplication, fixed split, Dataset, augmentation
   preprocessing.py            pipelines: base_paper, our morphology and enhancement pipelines
   models.py                   timm models: InceptionV3, ConvNeXt V2, DINOv3, EfficientNetV2-S
@@ -108,16 +108,15 @@ src/
   train.py                    AdamW + warmup/cosine, AMP, early stopping on val macro-F1, class-weighted loss
   evaluate.py                 metrics incl. specificity & AUC, confusion matrix / ROC / curves, results log
   experiment.py               one training run; runs several in parallel on 2 GPUs
-docs/                         base_vs_ours.md comparison table, reports
+docs/                         Results_Base_vs_Ours.pdf (every method vs the base paper), Project_Viva_Guide.pdf,
+                              Evaluation_Results.pdf, base_vs_ours.md, phase reports
 ```
 
 ## How to run
 **Kaggle (recommended, free GPU):** *Create → New Notebook → File → Import Notebook* → upload a notebook from
 `notebooks/` → *Settings*: Accelerator **GPU T4 x2**, Internet **on** → *Save Version → Save & Run All*.
-The first cell clones this repo; the dataset downloads automatically (or attach it with *Add Input*).
+Attach the dataset with *Add Input* (*Brain Tumor MRI Dataset for Deep Learning*); the first cell clones this repo.
 Check that the configuration cell prints `device=cuda`. Download `results/` from the version's *Output*.
-
-**Colab:** open the notebook from GitHub, *Runtime → GPU*, *Run All*.
 
 **Local:** `pip install -r requirements.txt`, then `jupyter lab notebooks/`. Set `SMOKE_TEST=1` for a quick CPU
 check that everything runs (writes to `results_smoke/`, never to `results/`).
