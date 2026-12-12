@@ -108,7 +108,7 @@ src/
   train.py                    AdamW + warmup/cosine, AMP, early stopping on val macro-F1, class-weighted loss
   evaluate.py                 metrics incl. specificity & AUC, confusion matrix / ROC / curves, results log
   experiment.py               one training run; runs several in parallel on 2 GPUs
-docs/                         Results_Base_vs_Ours.pdf (every method vs the base paper), Model_Architecture.pdf,
+docs/                         Model_Architecture.pdf,
                               Evaluation_Results.pdf, base_vs_ours.md, phase reports
 ```
 
