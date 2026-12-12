@@ -109,7 +109,6 @@ src/
   evaluate.py                 metrics incl. specificity & AUC, confusion matrix / ROC / curves, results log
   experiment.py               one training run; runs several in parallel on 2 GPUs
 docs/                         Results_Base_vs_Ours.pdf (every method vs the base paper), Model_Architecture.pdf,
-                              Project_Viva_Guide.pdf,
                               Evaluation_Results.pdf, base_vs_ours.md, phase reports
 ```
 
